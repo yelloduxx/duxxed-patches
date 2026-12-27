@@ -21,7 +21,7 @@ for arch in arm64 arm; do
         options=()
         if [ "$mode" = duxxed ]; then options=(-e duxxed); fi
         out="$tmp/$mode-$arch.apk"
-        java -Xmx2400m -jar "$jarfile" patch -p duxxed-patches-1.0.1.mpp ${options[@]+"${options[@]}"} --unsigned -o "$out" "$apk"
+        java -Xmx2400m -jar "$jarfile" patch -p duxxed-patches-1.0.2.mpp ${options[@]+"${options[@]}"} --unsigned -o "$out" "$apk"
         aapt dump badging "$out" | grep -F "name='com.edadeal.android.duxxed' versionCode='$code' versionName='26.50.0'"
         aapt dump badging "$out" | grep -F "native-code: '$abi'"
         zipalign -c -P 16 4 "$out"
@@ -31,9 +31,9 @@ mode, out, apk = sys.argv[1:]
 with zipfile.ZipFile(out) as z, zipfile.ZipFile(apk) as original:
     libs = [x for x in original.namelist() if x.endswith('.so')]
     assert libs and all(z.read(i) == original.read(i) for i in libs)
-    icons = {p.read_bytes() for p in pathlib.Path('../assets/duck').glob('*')}
+    icons = {p.read_bytes() for p in pathlib.Path('assets/duck').glob('*')}
     matches = {z.read(i) for i in z.namelist() if i.endswith(('.webp','.png'))} & icons
-    assert matches == (icons if mode == 'duxxed' else set())
+    assert icons and matches == (icons if mode == 'duxxed' else set())
     dex = [z.read(i) for i in z.namelist() if i.endswith('.dex')]
     assert any(b'duxxedScanner' in b for b in dex)
     assert any(b'duxxedSearch' in b for b in dex) == (mode == 'duxxed')

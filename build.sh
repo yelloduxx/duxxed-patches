@@ -20,6 +20,6 @@ cp -R assets/. "$tmp/assets/"
 "$compiler" -J-Xmx1g -language-version 2.2 -no-stdlib -no-reflect -jvm-target 17 -classpath "$jarfile" -d "$tmp/code.jar" Patches.kt
 "$sdk/d8" --min-api 26 --lib "$ANDROID_HOME/platforms/android-36/android.jar" --classpath "$jarfile" --output "$tmp/dex" "$tmp/code.jar"
 printf 'version=1\nmax-class-file-version=61\nduxxed.PatchesKt\n' > "$tmp/assets/META-INF/morphe/patch-classes"
-printf 'Name: duxxed-patches\nVersion: 1.0.1\nAuthor: duxxed\nDescription: Edadeal 26.50.0 ARM and ARM64\n' > "$tmp/manifest"
+printf 'Name: Едадил — Без рекламы\nVersion: 1.0.2\nAuthor: duxxed\nDescription: Edadeal 26.50.0 ARM and ARM64\n' > "$tmp/manifest"
 jar ufm "$tmp/code.jar" "$tmp/manifest" -C "$tmp/assets" . -C "$tmp/dex" classes.dex
-mv "$tmp/code.jar" duxxed-patches-1.0.1.mpp
+mv "$tmp/code.jar" duxxed-patches-1.0.2.mpp
