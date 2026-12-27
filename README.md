@@ -7,12 +7,10 @@
   Патчи для Morphe · Едадил 26.50.0 · Android 8+ · ARM64 и ARM
 </p>
 <p align="center">
-  <a href="https://morphe.software/add-source?github=yelloduxx/duxxed-patches&amp;name=%D0%95%D0%B4%D0%B0%D0%B4%D0%B8%D0%BB%20%E2%80%94%20%D0%91%D0%B5%D0%B7%20%D1%80%D0%B5%D0%BA%D0%BB%D0%B0%D0%BC%D1%8B"><img src="https://img.shields.io/badge/Без_рекламы-19734C?style=for-the-badge&logo=android&logoColor=white" alt="Добавить «Без рекламы»" height="36"></a>
-  <a href="https://morphe.software/add-source?github=yelloduxx/duxxed-patches/tree/main/duxxed&amp;name=%D0%95%D0%B4%D0%B0%D0%B4%D0%B8%D0%BB%20%E2%80%94%20duxxed"><img src="https://img.shields.io/badge/duxxed-5741BC?style=for-the-badge&logo=android&logoColor=white" alt="Добавить duxxed" height="36"></a>
+  <a href="https://morphe.software/add-source?github=yelloduxx/duxxed-patches&amp;name=%D0%95%D0%B4%D0%B0%D0%B4%D0%B8%D0%BB%20%E2%80%94%20%D0%92%D1%8B%D0%B1%D0%BE%D1%80%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8"><img src="https://img.shields.io/badge/Добавить_в_Morphe-14734D?style=for-the-badge&logo=android&logoColor=white" alt="Добавить в Morphe" height="38"></a>
 </p>
 <p align="center">
-  <a href="https://github.com/yelloduxx/duxxed-patches/releases/download/v1.0.3/duxxed-patches-1.0.3.mpp">Скачать .mpp без рекламы</a> ·
-  <a href="https://github.com/yelloduxx/duxxed-patches/releases/download/v1.0.3/edadeal-duxxed-1.0.3.mpp">Скачать .mpp duxxed</a> ·
+  <a href="https://github.com/yelloduxx/duxxed-patches/releases/latest">Скачать .mpp</a> ·
   <a href="CHANGELOG.md">Что нового</a> ·
   <a href="https://github.com/yelloduxx/duxxed-patches/issues">Сообщить об ошибке</a>
 </p>
@@ -22,27 +20,29 @@
 >
 > Вы применяете патчи, устанавливаете и используете изменённое приложение **на свой страх и риск**.
 
-## Зачем два источника?
+## Как выбрать вариант
 
-**Без режима эксперта** подключите оба источника, чтобы Morphe предлагал выбрать версию перед сборкой. Для этого и создан отдельный источник «Едадил — duxxed». Если нужна только одна версия, нажмите её кнопку вверху.
+**С версии 1.0.4 достаточно одного источника.** Перед каждой сборкой в простом режиме Morphe предлагает выбрать патч. Режим эксперта включать не нужно.
 
-**В режиме эксперта** достаточно основного источника «Едадил — Без рекламы». В нём уже есть оба патча. Выберите один из них.
+1. Установите [Morphe Manager](https://github.com/MorpheApp/morphe-manager/releases/latest). Нажмите **Добавить в Morphe** вверху страницы и подтвердите подключение.
+2. Откройте **Приложения → Едадил**. Если приложение уже собирали, нажмите **Patch** в его карточке.
+3. Если Morphe запросит оригинал, выберите APK Едадила 26.50.0 для своей архитектуры или сохранённую копию. Устанавливать оригинал не нужно.
+4. Поставьте **одну галочку** на вкладке Едадила и нажмите **Patch**. Для duxxed блокировка рекламы подключится автоматически. Если поставить обе галочки, получится duxxed.
+5. Дождитесь **Patched** и нажмите **Install**. Кнопка с дискетой сохраняет APK.
 
-- **Без рекламы** — сохранится штатная главная.
-- **duxxed** — на главной откроются «Товары». Блокировка рекламы подключится автоматически, вторую галочку ставить не нужно.
-
-## Добавить оба источника
-
-Нажмите значок копирования справа в блоке. В Morphe откройте **Источники → +**, нажмите значок буфера обмена в поле адреса и подтвердите добавление.
+Если кнопка подключения не открывается, вставьте адрес в **Источники → +** и подтвердите добавление.
 
 ```text
 https://github.com/yelloduxx/duxxed-patches
-https://github.com/yelloduxx/duxxed-patches/tree/main/duxxed
 ```
 
-Оба источника обновляются из одного репозитория. Если один уже подключён, добавьте второй кнопкой вверху.
+## Переход с 1.0.3
 
-**Переход со старого источника duxxed.** Если вы подключали `yelloduxx/edadeal-duxxed`, отключите его в разделе **Источники** и нажмите кнопку **duxxed** вверху. Старый адрес останется на версии 1.0.2. Для «Без рекламы» достаточно обновить список источников. Удалять Едадил или менять ключ подписи не нужно.
+- Уже подключён **Едадил — Без рекламы**? Откройте **Источники**, потяните список вниз и дождитесь **1.0.4**. Повторно добавлять основной источник не нужно. Прежнее название может сохраниться.
+- Если подключали ещё и **Едадил — duxxed**, отключите дополнительный источник. Если подключали только duxxed, добавьте основной источник кнопкой вверху и отключите прежний.
+- Если сборка начинается сразу, проверьте, что для Едадила включён только основной источник 1.0.4. Отключите старые локальные наборы Едадила. Удерживайте Едадил в разделе **Приложения**, откройте **Источники патчей** и проверьте, что выбран основной источник. Встроенный Morphe Patches можно оставить включённым.
+
+Обновление патчей не меняет установленное приложение. Снова откройте **Едадил → Patch**, выберите вариант и установите результат поверх прежней сборки.
 
 ## Какую версию выбрать
 
@@ -52,58 +52,22 @@ https://github.com/yelloduxx/duxxed-patches/tree/main/duxxed
 | :---: | :---: |
 | [<img src="screens/standard-home.png" width="280" alt="Обычная главная Едадила с пятью вкладками">](screens/standard-home.png) | [<img src="screens/duxxed-home.png" width="280" alt="Главная duxxed с магазинами, поиском и сканером чеков">](screens/duxxed-home.png) |
 | Привычная главная, штатные вкладки и иконка. Собственные акции сервиса остаются. | Сразу открываются «Товары». Внизу только «Главная», «Выгода» и «Пэй». На иконке уточка. |
-| [Добавить «Без рекламы»](https://morphe.software/add-source?github=yelloduxx/duxxed-patches&name=%D0%95%D0%B4%D0%B0%D0%B4%D0%B8%D0%BB%20%E2%80%94%20%D0%91%D0%B5%D0%B7%20%D1%80%D0%B5%D0%BA%D0%BB%D0%B0%D0%BC%D1%8B) | [Добавить duxxed](https://morphe.software/add-source?github=yelloduxx/duxxed-patches/tree/main/duxxed&name=%D0%95%D0%B4%D0%B0%D0%B4%D0%B8%D0%BB%20%E2%80%94%20duxxed) |
 
 <details>
-<summary><strong>Поиск с ценами и патчи основного источника</strong></summary>
+<summary><strong>Поиск и загрузка оригинала</strong></summary>
 
-| Поиск по магазинам | Патчи источника |
-| :---: | :---: |
-| [<img src="screens/search.png" width="260" alt="Цены на чай в разных магазинах">](screens/search.png) | [<img src="screens/remote.png" width="260" alt="Два патча duxxed-patches в Morphe Manager">](screens/remote.png) |
+Если файл уже скачан, выберите **No, I already have it**. Для поиска откройте **Yes, help me find it → Continue to APKMirror.com**, скачайте APK в браузере, затем вернитесь в Morphe и выберите **Open APK file**.
 
-</details>
-
-## Установка на телефоне
-
-Инструкция для простого режима. [Как выбрать патч в режиме эксперта](#зачем-два-источника)
-
-1. Установите [Morphe Manager](https://github.com/MorpheApp/morphe-manager/releases/tag/v2.13.0). В настройках выключите **Режим эксперта**, если включали его раньше.
-2. [Добавьте оба источника](#добавить-оба-источника) или нажмите кнопку нужного варианта вверху.
-3. Откройте **Приложения → Едадил**. Если приложение уже собирали, нажмите **Patch** в его карточке. Если подключены оба источника, в окне **«Выберите источник патчей»** отметьте нужный вариант и нажмите **«Продолжить»**. Оставьте флажок «Всегда использовать этот источник для этого приложения» снятым, чтобы выбор появлялся снова.
-4. Если Morphe сохранил оригинал, сборка может начаться сразу. Если он запрашивает файл и оригинал уже скачан, нажмите **No, I already have it** и выберите файл. Если его нет, нажмите **Yes, help me find it → Continue to APKMirror.com**. В браузере нажмите **Download APK**, затем вернитесь в Morphe и выберите **Open APK file**. Устанавливать оригинал не нужно.
-5. Morphe применит выбранный вариант автоматически. Дождитесь **Patched** и нажмите **Install**. Кнопка с дискетой сохраняет APK.
-
-| Режим эксперта выключен | Выбор перед сборкой |
-| :---: | :---: |
-| [<img src="screens/simple-mode.png" width="230" alt="Режим эксперта выключен в настройках Morphe">](screens/simple-mode.png) | [<img src="screens/choose-source.png" width="230" alt="Два источника патчей для одного приложения">](screens/choose-source.png) |
-
-<details>
-<summary><strong>Если окно выбора не появляется</strong></summary>
-
-- При одном источнике Morphe сразу применяет его вариант. Проверьте, что в разделе **Источники** включены оба источника и в каждом есть Едадил.
-- Если вы запомнили выбор, зажмите Едадил в разделе **Приложения**, нажмите **Источники патчей** и снова отметьте оба источника.
-- Версия 1.0.1 может отображаться как `duxxed-patches` (обычная) и `edadeal-duxxed` (три вкладки). Потяните список источников вниз для обновления.
-- В режиме эксперта проверьте обе вкладки источников. Если выбрали duxxed в основном источнике, снимите все галочки во втором. Счётчик должен показывать один выбранный патч.
+| Найти APK | Перейти на APKMirror | Поиск товаров в Едадиле |
+| :---: | :---: | :---: |
+| [<img src="screens/find.png" width="220" alt="Поиск APK">](screens/find.png) | [<img src="screens/download.png" width="220" alt="Открыть APKMirror">](screens/download.png) | [<img src="screens/search.png" width="220" alt="Поиск с ценами">](screens/search.png) |
 
 </details>
 
 <details>
-<summary><strong>Поиск оригинала и результат сборки</strong></summary>
+<summary><strong>Как установить файл .mpp?</strong></summary>
 
-| Найти APK | Перейти на APKMirror |
-| :---: | :---: |
-| [<img src="screens/find.png" width="240" alt="Поиск оригинального APK">](screens/find.png) | [<img src="screens/download.png" width="240" alt="Переход на APKMirror из Morphe">](screens/download.png) |
-| **Без рекламы** | **duxxed** |
-| [<img src="screens/simple-standard.png" width="240" alt="Сборка обычной версии">](screens/simple-standard.png) | [<img src="screens/simple-duxxed.png" width="240" alt="Сборка duxxed">](screens/simple-duxxed.png) |
-
-В простом режиме в обоих случаях применяется один патч. Для duxxed он включает и блокировку рекламы, и изменения интерфейса.
-
-</details>
-
-<details>
-<summary><strong>Как установить патчи из файла .mpp?</strong></summary>
-
-Для разовой установки без обновлений скачайте нужный файл .mpp по ссылке вверху и выберите **Sources → + → Select patch source files**. Не дублируйте уже подключённые источники.
+Для разовой установки без автоматических обновлений скачайте `duxxed-patches-1.0.4.mpp` из [релиза](https://github.com/yelloduxx/duxxed-patches/releases/tag/v1.0.4) и откройте его в Morphe. Оба варианта входят в один файл. Если уже подписаны на источник, достаточно обновить его.
 
 </details>
 
@@ -120,8 +84,6 @@ https://github.com/yelloduxx/duxxed-patches/tree/main/duxxed
 </details>
 
 ## Обновление без потери данных
-
-Для проверки обновлений потяните список **Источники** вниз. Сразу после выпуска обновления могут появиться с разницей в несколько минут. Когда выйдет новый патч, откройте **Едадил → Patch**, выберите **Use saved copy 26.50.0** или подходящий оригинальный APK и соберите приложение заново.
 
 > [!IMPORTANT]
 > Сохраните [ключ подписи Morphe](https://github.com/MorpheApp/morphe-manager/blob/main/docs/backup-and-keystore.md). Для обновления поверх установленной сборки нужен тот же ключ. При конфликте подписи не удаляйте приложение с нужными данными.

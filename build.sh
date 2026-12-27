@@ -18,17 +18,12 @@ trap 'rm -rf "$tmp"' EXIT
 version=$(cat VERSION)
 mkdir -p "$tmp/assets/META-INF/morphe"
 cp -R assets/. "$tmp/assets/"
-build_bundle() {
-local src="$1" name="$2" file="$3"
-mkdir -p "$tmp/$file"
-"$compiler" -J-Xmx1g -language-version 2.2 -no-stdlib -no-reflect -jvm-target 17 -classpath "$jarfile" -d "$tmp/code.jar" Common.kt "$src"
-"$sdk/d8" --min-api 26 --lib "$ANDROID_HOME/platforms/android-36/android.jar" --classpath "$jarfile" --output "$tmp/$file" "$tmp/code.jar"
+mkdir -p "$tmp/dex"
+"$compiler" -J-Xmx1g -language-version 2.2 -no-stdlib -no-reflect -jvm-target 17 -classpath "$jarfile" -d "$tmp/code.jar" Common.kt Patches.kt
+"$sdk/d8" --min-api 26 --lib "$ANDROID_HOME/platforms/android-36/android.jar" --classpath "$jarfile" --output "$tmp/dex" "$tmp/code.jar"
 printf 'version=1\nmax-class-file-version=61\nduxxed.PatchesKt\n' > "$tmp/assets/META-INF/morphe/patch-classes"
-printf 'Name: Едадил — %s\nVersion: %s\nAuthor: duxxed\nDescription: Edadeal 26.50.0 ARM and ARM64\n' "$name" "$version" > "$tmp/manifest"
-jar ufm "$tmp/code.jar" "$tmp/manifest" -C "$tmp/assets" . -C "$tmp/$file" classes.dex
-mv "$tmp/code.jar" "$tmp/$file-$version.mpp"
-}
-build_bundle Patches.kt "Без рекламы" duxxed-patches
-build_bundle duxxed/Patches.kt duxxed edadeal-duxxed
-mv "$tmp"/*.mpp .
-shasum -a 256 "duxxed-patches-$version.mpp" "edadeal-duxxed-$version.mpp" > SHA256SUMS
+printf 'Name: Едадил — Выбор версии\nVersion: %s\nAuthor: duxxed\nDescription: Edadeal 26.50.0 ARM and ARM64\n' "$version" > "$tmp/manifest"
+jar ufm "$tmp/code.jar" "$tmp/manifest" -C "$tmp/assets" . -C "$tmp/dex" classes.dex
+bundle="duxxed-patches-$version.mpp"
+mv "$tmp/code.jar" "$bundle"
+shasum -a 256 "$bundle" > SHA256SUMS

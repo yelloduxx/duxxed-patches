@@ -2,12 +2,12 @@ package duxxed
 
 import app.morphe.patcher.patch.*
 
-val ads = patch(name="Без рекламы",description="Едадил без рекламных окон и баннеров. Штатная главная и кнопка загрузки чека.") {
+val ads = patch(name="Без рекламы",description="Выберите один вариант. Штатная главная без рекламы.",default=false) {
     compatibleWith(target)
     execute { applyStandard() }
 }
 
-val minimal = patch(name="duxxed",description="Товары на главной, три нижние вкладки, поиск, сканер и иконка с уточкой.",default=false) {
+val minimal = patch(name="duxxed",description="Без рекламы. Товары на главной, три вкладки и уточка. Достаточно этой галочки.",default=false) {
     compatibleWith(target)
     dependsOn(ads)
     execute { applyCatalog() }
