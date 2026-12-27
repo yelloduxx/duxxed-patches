@@ -7,7 +7,7 @@
   Патчи для Morphe · Едадил 26.50.0 · Android 8+ · ARM64 и ARM
 </p>
 <p align="center">
-  <a href="https://morphe.software/add-source?github=yelloduxx/duxxed-patches&amp;name=%D0%95%D0%B4%D0%B0%D0%B4%D0%B8%D0%BB%20%E2%80%94%20%D0%92%D1%8B%D0%B1%D0%BE%D1%80%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8"><img src="https://img.shields.io/badge/Добавить_в_Morphe-14734D?style=for-the-badge&logo=android&logoColor=white" alt="Добавить в Morphe" height="38"></a>
+  <a href="https://morphe.software/add-source?github=yelloduxx/duxxed-patches&amp;name=%D0%95%D0%B4%D0%B0%D0%B4%D0%B8%D0%BB%20%E2%80%94%20%D0%92%D1%8B%D0%B1%D0%BE%D1%80%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8"><img src="screens/add-morphe.svg" alt="Добавить в Morphe" width="248" height="48"></a>
 </p>
 <p align="center">
   <a href="https://github.com/yelloduxx/duxxed-patches/releases/latest">Скачать .mpp</a> ·
