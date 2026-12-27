@@ -2,7 +2,7 @@ package duxxed
 
 import app.morphe.patcher.patch.*
 
-val ads = patch(name="Без рекламы",description="Выберите один вариант. Штатная главная без рекламы.",default=false) {
+val ads = patch(name="Без рекламы",description="Всё как в оригинальном Едадиле, только без рекламы. Главная, вкладки и иконка остаются прежними.",default=false) {
     compatibleWith(target)
     execute { applyStandard() }
 }
