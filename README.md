@@ -7,9 +7,6 @@
   Патчи для Morphe · Едадил 26.50.0 · Android 8+ · ARM64 и ARM
 </p>
 <p align="center">
-  <strong>Добавьте оба источника, чтобы выбирать версию без режима эксперта</strong>
-</p>
-<p align="center">
   <a href="https://morphe.software/add-source?github=yelloduxx/duxxed-patches&amp;name=%D0%95%D0%B4%D0%B0%D0%B4%D0%B8%D0%BB%20%E2%80%94%20%D0%91%D0%B5%D0%B7%20%D1%80%D0%B5%D0%BA%D0%BB%D0%B0%D0%BC%D1%8B"><img src="https://img.shields.io/badge/Без_рекламы-19734C?style=for-the-badge&logo=android&logoColor=white" alt="Добавить «Без рекламы»" height="36"></a>
   <a href="https://morphe.software/add-source?github=yelloduxx/edadeal-duxxed&amp;name=%D0%95%D0%B4%D0%B0%D0%B4%D0%B8%D0%BB%20%E2%80%94%20duxxed"><img src="https://img.shields.io/badge/duxxed-5741BC?style=for-the-badge&logo=android&logoColor=white" alt="Добавить duxxed" height="36"></a>
 </p>
@@ -24,6 +21,17 @@
 > **duxxed-patches — независимый проект сообщества.** Авторы проекта не связаны с Яндексом или Едадилом и не представляют их интересы.
 >
 > Вы применяете патчи, устанавливаете и используете изменённое приложение **на свой страх и риск**.
+
+## Добавить оба источника
+
+Нажмите значок копирования справа в блоке. В Morphe откройте **Источники → +**, нажмите значок буфера обмена в поле адреса и подтвердите добавление.
+
+```text
+https://github.com/yelloduxx/duxxed-patches
+https://github.com/yelloduxx/edadeal-duxxed
+```
+
+Morphe предложит выбрать версию Едадила без режима эксперта. Если один источник уже подключён, добавьте второй кнопкой вверху.
 
 ## Какую версию выбрать
 
@@ -47,7 +55,7 @@
 ## Установка на телефоне
 
 1. Установите [Morphe Manager](https://github.com/MorpheApp/morphe-manager/releases/tag/v2.13.0). В настройках выключите **Режим эксперта**, если включали его раньше.
-2. На телефоне нажмите по очереди **[Без рекламы](https://morphe.software/add-source?github=yelloduxx/duxxed-patches&name=%D0%95%D0%B4%D0%B0%D0%B4%D0%B8%D0%BB%20%E2%80%94%20%D0%91%D0%B5%D0%B7%20%D1%80%D0%B5%D0%BA%D0%BB%D0%B0%D0%BC%D1%8B)** и **[duxxed](https://morphe.software/add-source?github=yelloduxx/edadeal-duxxed&name=%D0%95%D0%B4%D0%B0%D0%B4%D0%B8%D0%BB%20%E2%80%94%20duxxed)**. Каждый раз подтверждайте добавление в Morphe. Если уже подключён `duxxed-patches`, обновите его и добавьте только второй источник.
+2. [Добавьте оба источника](#добавить-оба-источника) или нажмите кнопку нужного варианта вверху.
 3. Откройте **Приложения → Едадил**. Если приложение уже собирали, нажмите **Patch** в его карточке. В окне **«Выберите источник патчей»** отметьте нужный вариант и нажмите **«Продолжить»**. Оставьте флажок «Всегда использовать этот источник для этого приложения» снятым, чтобы выбор появлялся снова.
 4. Если Morphe сохранил оригинал, сборка может начаться сразу. Если он запрашивает файл и оригинал уже скачан, нажмите **No, I already have it** и выберите файл. Если его нет, нажмите **Yes, help me find it → Continue to APKMirror.com**. В браузере нажмите **Download APK**, затем вернитесь в Morphe и выберите **Open APK file**. Устанавливать оригинал не нужно.
 5. Morphe применит выбранный вариант автоматически. Дождитесь **Patched** и нажмите **Install**. Кнопка с дискетой сохраняет APK.
@@ -80,14 +88,7 @@
 </details>
 
 <details>
-<summary><strong>Как добавить источники вручную?</strong></summary>
-
-В Morphe откройте **Sources → + → Remote**, вставьте обе ссылки и нажмите **Add**.
-
-```text
-https://github.com/yelloduxx/duxxed-patches
-https://github.com/yelloduxx/edadeal-duxxed
-```
+<summary><strong>Как установить патчи из файла .mpp?</strong></summary>
 
 Для разовой установки без обновлений скачайте нужный файл .mpp по ссылке вверху и выберите **Sources → + → Select patch source files**. Не дублируйте уже подключённые источники.
 
