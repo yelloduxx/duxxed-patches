@@ -8,11 +8,11 @@
 </p>
 <p align="center">
   <a href="https://morphe.software/add-source?github=yelloduxx/duxxed-patches&amp;name=%D0%95%D0%B4%D0%B0%D0%B4%D0%B8%D0%BB%20%E2%80%94%20%D0%91%D0%B5%D0%B7%20%D1%80%D0%B5%D0%BA%D0%BB%D0%B0%D0%BC%D1%8B"><img src="https://img.shields.io/badge/Без_рекламы-19734C?style=for-the-badge&logo=android&logoColor=white" alt="Добавить «Без рекламы»" height="36"></a>
-  <a href="https://morphe.software/add-source?github=yelloduxx/edadeal-duxxed&amp;name=%D0%95%D0%B4%D0%B0%D0%B4%D0%B8%D0%BB%20%E2%80%94%20duxxed"><img src="https://img.shields.io/badge/duxxed-5741BC?style=for-the-badge&logo=android&logoColor=white" alt="Добавить duxxed" height="36"></a>
+  <a href="https://morphe.software/add-source?github=yelloduxx/duxxed-patches/tree/main/duxxed&amp;name=%D0%95%D0%B4%D0%B0%D0%B4%D0%B8%D0%BB%20%E2%80%94%20duxxed"><img src="https://img.shields.io/badge/duxxed-5741BC?style=for-the-badge&logo=android&logoColor=white" alt="Добавить duxxed" height="36"></a>
 </p>
 <p align="center">
-  <a href="https://github.com/yelloduxx/duxxed-patches/releases/latest">Скачать .mpp без рекламы</a> ·
-  <a href="https://github.com/yelloduxx/edadeal-duxxed/releases/latest">Скачать .mpp duxxed</a> ·
+  <a href="https://github.com/yelloduxx/duxxed-patches/releases/download/v1.0.3/duxxed-patches-1.0.3.mpp">Скачать .mpp без рекламы</a> ·
+  <a href="https://github.com/yelloduxx/duxxed-patches/releases/download/v1.0.3/edadeal-duxxed-1.0.3.mpp">Скачать .mpp duxxed</a> ·
   <a href="CHANGELOG.md">Что нового</a> ·
   <a href="https://github.com/yelloduxx/duxxed-patches/issues">Сообщить об ошибке</a>
 </p>
@@ -37,10 +37,12 @@
 
 ```text
 https://github.com/yelloduxx/duxxed-patches
-https://github.com/yelloduxx/edadeal-duxxed
+https://github.com/yelloduxx/duxxed-patches/tree/main/duxxed
 ```
 
-Если один источник уже подключён, добавьте второй кнопкой вверху.
+Оба источника обновляются из одного репозитория. Если один уже подключён, добавьте второй кнопкой вверху.
+
+**Переход со старого источника duxxed.** Если вы подключали `yelloduxx/edadeal-duxxed`, отключите его в разделе **Источники** и нажмите кнопку **duxxed** вверху. Старый адрес останется на версии 1.0.2. Для «Без рекламы» достаточно обновить список источников. Удалять Едадил или менять ключ подписи не нужно.
 
 ## Какую версию выбрать
 
@@ -50,7 +52,7 @@ https://github.com/yelloduxx/edadeal-duxxed
 | :---: | :---: |
 | [<img src="screens/standard-home.png" width="280" alt="Обычная главная Едадила с пятью вкладками">](screens/standard-home.png) | [<img src="screens/duxxed-home.png" width="280" alt="Главная duxxed с магазинами, поиском и сканером чеков">](screens/duxxed-home.png) |
 | Привычная главная, штатные вкладки и иконка. Собственные акции сервиса остаются. | Сразу открываются «Товары». Внизу только «Главная», «Выгода» и «Пэй». На иконке уточка. |
-| [Добавить «Без рекламы»](https://morphe.software/add-source?github=yelloduxx/duxxed-patches&name=%D0%95%D0%B4%D0%B0%D0%B4%D0%B8%D0%BB%20%E2%80%94%20%D0%91%D0%B5%D0%B7%20%D1%80%D0%B5%D0%BA%D0%BB%D0%B0%D0%BC%D1%8B) | [Добавить duxxed](https://morphe.software/add-source?github=yelloduxx/edadeal-duxxed&name=%D0%95%D0%B4%D0%B0%D0%B4%D0%B8%D0%BB%20%E2%80%94%20duxxed) |
+| [Добавить «Без рекламы»](https://morphe.software/add-source?github=yelloduxx/duxxed-patches&name=%D0%95%D0%B4%D0%B0%D0%B4%D0%B8%D0%BB%20%E2%80%94%20%D0%91%D0%B5%D0%B7%20%D1%80%D0%B5%D0%BA%D0%BB%D0%B0%D0%BC%D1%8B) | [Добавить duxxed](https://morphe.software/add-source?github=yelloduxx/duxxed-patches/tree/main/duxxed&name=%D0%95%D0%B4%D0%B0%D0%B4%D0%B8%D0%BB%20%E2%80%94%20duxxed) |
 
 <details>
 <summary><strong>Поиск с ценами и патчи основного источника</strong></summary>

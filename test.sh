@@ -10,6 +10,8 @@ jarfile="${MORPHE_JAR:-build/morphe-desktop-2.9.0-all.jar}"
 echo "3da858a137836cf0c98499183320d8689a4df90c7fc62e560156ff6c9d4b54bd  $jarfile" | shasum -a 256 -c -
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
+version=$(cat VERSION)
+shasum -a 256 -c SHA256SUMS
 for arch in arm64 arm; do
     apk="${1:-$HOME/Downloads}/Едадил+26.50.0+($arch).apk"
     code=47103
@@ -17,11 +19,13 @@ for arch in arm64 arm; do
     if [ "$arch" = arm ]; then code=47101; abi=armeabi-v7a; fi
     apksigner verify --print-certs "$apk" | grep -F 'certificate SHA-256 digest: 51ccadf967c6eec705ac6f62c7f0d98d79c6dc827dc6a947a9c1c15997c9442d'
     aapt dump badging "$apk" | grep -F "name='com.edadeal.android' versionCode='$code' versionName='26.50.0'"
-    for mode in standard duxxed; do
+    for mode in standard duxxed standalone; do
+        bundle="duxxed-patches-$version.mpp"
+        if [ "$mode" = standalone ]; then bundle="edadeal-duxxed-$version.mpp"; fi
         options=()
         if [ "$mode" = duxxed ]; then options=(-e duxxed); fi
         out="$tmp/$mode-$arch.apk"
-        java -Xmx2400m -jar "$jarfile" patch -p duxxed-patches-1.0.2.mpp ${options[@]+"${options[@]}"} --unsigned -o "$out" "$apk"
+        java -Xmx2400m -jar "$jarfile" patch -p "$bundle" ${options[@]+"${options[@]}"} --unsigned -o "$out" "$apk"
         aapt dump badging "$out" | grep -F "name='com.edadeal.android.duxxed' versionCode='$code' versionName='26.50.0'"
         aapt dump badging "$out" | grep -F "native-code: '$abi'"
         zipalign -c -P 16 4 "$out"
@@ -33,10 +37,10 @@ with zipfile.ZipFile(out) as z, zipfile.ZipFile(apk) as original:
     assert libs and all(z.read(i) == original.read(i) for i in libs)
     icons = {p.read_bytes() for p in pathlib.Path('assets/duck').glob('*')}
     matches = {z.read(i) for i in z.namelist() if i.endswith(('.webp','.png'))} & icons
-    assert icons and matches == (icons if mode == 'duxxed' else set())
+    assert icons and matches == (icons if mode != 'standard' else set())
     dex = [z.read(i) for i in z.namelist() if i.endswith('.dex')]
     assert any(b'duxxedScanner' in b for b in dex)
-    assert any(b'duxxedSearch' in b for b in dex) == (mode == 'duxxed')
+    assert any(b'duxxedSearch' in b for b in dex) == (mode != 'standard')
     assert any(b'https://ads.invalid/' in b for b in dex)
     print('PASS', mode, pathlib.Path(apk).name)
 PY
