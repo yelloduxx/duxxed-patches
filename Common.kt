@@ -223,3 +223,17 @@ internal fun applyCatalog() {
         }
     }
 }
+
+// The embedded search also makes its own HTTP requests, independent of OkHttp.
+internal fun filterSearchAnalytics() {
+    val web = "Lhp/c\$b;"
+    mutableClassDefBy(web).addMethod("privacySearch", listOf(AccessFlags.STATIC,AccessFlags.PRIVATE),
+        parameters=listOf("Landroid/webkit/WebView;"),smali="""
+        const-string v0, ${quoted(data("privacy-search.js"))}
+        const/4 v1, 0
+        invoke-virtual {p0, v0, v1}, Landroid/webkit/WebView;->evaluateJavascript(Ljava/lang/String;Landroid/webkit/ValueCallback;)V
+        return-void
+    """)
+    for (name in listOf("onPageStarted","onPageFinished"))
+        method(web,name).addInstructions(0,"invoke-static {p1}, $web->privacySearch(Landroid/webkit/WebView;)V")
+}
