@@ -6,6 +6,7 @@ import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.formats.Instruction35c
 
 private const val pkg = "com.edadeal.android"
 private const val base = "Lcom/edadeal/android/"
@@ -110,13 +111,13 @@ private fun action(name: String, uri: String) {
     """)
 }
 
-private fun navigation() {
+private fun navigation(tabs: String, page: String) {
     val dto = base+"dto/"
     val adapter = dto+"CalibratorResponse_NavigationConfigJsonAdapter;"
     val json = "Lcom/squareup/moshi/JsonAdapter;"
     method(adapter,"o").after("Lcom/squareup/moshi/f;->p()V","""
         iget-object v2, p0, $adapter->b:$json
-        const-string p1, ${quoted(data("tabs"))}
+        const-string p1, ${quoted(tabs)}
         invoke-virtual {v2, p1}, $json->c(Ljava/lang/String;)Ljava/lang/Object;
         move-result-object v2
         check-cast v2, ${dto}TabBarConfig;
@@ -128,11 +129,14 @@ private fun navigation() {
         and-int/lit8 v0, v0, -0x4
     """)
     method(base+"model/calibrator/h;", "Z").addInstructions(0,"""
-        const-string v0, "${data("page")}"
+        const-string v0, "$page"
         invoke-static {v0}, Ljava/util/Collections;->singleton(Ljava/lang/Object;)Ljava/util/Set;
         move-result-object v0
         return-object v0
     """)
+}
+
+private fun showCatalogActions() {
     val view = base+"ui/mosaictabs/d;"
     method(view,"<init>").after("$view->h0:Lko/h;", """
         const-string v3, "${data("slug")}"
@@ -179,38 +183,43 @@ private fun rename() {
     }
 }
 
-private fun shortcuts(catalog: Boolean) {
+private fun shortcuts(catalog: Boolean, classic: Boolean = false) {
     val layout = if (catalog) "mosaic_tabs" else "home"
     val attr = if(catalog) """android:tag="catalogActions" android:visibility="gone" app:layout_constraintBottom_toBottomOf="parent"""" else """android:layout_gravity="bottom""""
-    fun button(name:String, label:String, icon:String="") = """
+    fun button(name:String, label:String, icon:String=""): String {
+        val pad = if (!classic) 14 else if (icon.isEmpty()) 12 else 10
+        val font = if (classic) """android:fontFamily="sans-serif-medium"""" else ""
+        return """
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="48dp"
-          android:gravity="center" android:paddingLeft="14dp" android:paddingRight="14dp" android:layout_marginHorizontal="2dp"
+          android:gravity="center" android:paddingLeft="${pad}dp" android:paddingRight="${pad}dp" android:layout_marginHorizontal="2dp"
           android:background="@drawable/duxxed_action" android:textColor="#FFFFFFFF" android:textSize="14sp"
-          android:text="$label" android:focusable="true" android:onClick="$name" $icon />
-    """
-    val search = if(catalog) button("duxxedSearch","Поиск") else ""
+          android:text="$label" android:focusable="true" android:onClick="$name" $font $icon />
+        """
+    }
+    val search = if (catalog || classic) button("duxxedSearch","Поиск") else ""
+    val products = if (classic) button("duxxedProducts","Товары") else ""
     val receipt = button("duxxedScanner","Загрузить чек", """android:drawableStart="@drawable/ic_home_header_scanner" android:drawableTint="#FFFFFFFF" android:drawablePadding="6dp"""")
     edit("res/layout/$layout.xml") { xml ->
         xml.substringBeforeLast("</") + """
         <LinearLayout $attr android:layout_width="match_parent" android:layout_height="wrap_content"
           android:gravity="center" android:orientation="horizontal" android:paddingBottom="20dp"
-          android:layout_marginBottom="@dimen/bottomNavHeight">$search$receipt</LinearLayout>
+          android:layout_marginBottom="@dimen/bottomNavHeight">$search$products$receipt</LinearLayout>
         </""" + xml.substringAfterLast("</")
     }
 }
 
-internal fun applyStandard() {
+internal fun applyBase() {
     disableAds()
     action("duxxedScanner","edadeal://scanner")
     rename()
     val bg = resourceFile("res/drawable/duxxed_action.xml",false)
     bg.parentFile!!.mkdirs()
     bg.writeText("""<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle"><solid android:color="#FF303E4B"/><corners android:radius="32dp"/></shape>""")
-    shortcuts(false)
 }
 
 internal fun applyCatalog() {
-    navigation()
+    navigation(data("tabs"), data("page"))
+    showCatalogActions()
     action("duxxedSearch",data("search"))
     shortcuts(true)
     for (density in listOf("mdpi","hdpi","xhdpi","xxhdpi","xxxhdpi")) {
@@ -222,4 +231,73 @@ internal fun applyCatalog() {
             asset("duck/$density.$ext").use { input -> file.outputStream().use { input.copyTo(it) } }
         }
     }
+}
+
+// The 26.50.0 home presenter submits lists via three paths. Reorder a copy
+// before diffing so the previous list stays valid and no other cards are lost.
+private fun pinHomeShops() {
+    val owner = "Lph/x3;"
+    val presenter = mutableClassDefBy(owner)
+    val shops = base+"ui/home/allshops/AllShopsBinding\$b;"
+    check(mutableClassDefBy(shops).fields.any { it.type.endsWith("/MosaicAllShopsV2Params;") })
+    val list = "Ljava/util/List;"
+    val calls = setOf("Luk/g;->a($list)Luk/e;", "Luk/g;->b($list)Luk/e;")
+    var updates = 0
+    for (name in listOf("T0", "X0")) {
+        val update = method(owner, name)
+        val code = update.implementation!!.instructions
+        for (i in code.indices.reversed()) {
+            val call = code[i] as? Instruction35c ?: continue
+            if (call.reference.toString() !in calls) continue
+            check(call.registerCount == 2)
+            val arg = "v${call.registerD}"
+            update.addInstructions(i, """
+                invoke-static {$arg}, $owner->shopsAfterHeader($list)$list
+                move-result-object $arg
+            """)
+            updates++
+        }
+    }
+    check(updates == 3) { "Unknown home list update paths: $updates" }
+    presenter.addMethod("shopsAfterHeader", listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
+        returnType=list, parameters=listOf(list), smali="""
+        invoke-interface {p0}, $list->size()I
+        move-result v0
+        const/4 v1, 0
+        :scan
+        if-ge v1, v0, :unchanged
+        invoke-interface {p0, v1}, $list->get(I)Ljava/lang/Object;
+        move-result-object v2
+        instance-of v3, v2, $shops
+        if-nez v3, :found
+        add-int/lit8 v1, v1, 1
+        goto :scan
+        :found
+        const/4 v0, 1
+        if-le v1, v0, :unchanged
+        new-instance v3, Ljava/util/ArrayList;
+        invoke-direct {v3, p0}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
+        invoke-virtual {v3, v1}, Ljava/util/ArrayList;->remove(I)Ljava/lang/Object;
+        invoke-virtual {v3, v0, v2}, Ljava/util/ArrayList;->add(ILjava/lang/Object;)V
+        return-object v3
+        :unchanged
+        return-object p0
+    """)
+}
+
+// Finalizers run from dependents to their base. Check only this APK so a
+// selection cannot leak into a subsequent build in the same Manager process.
+private fun hasAction(name: String) =
+    mutableClassDefBy(base+"ui/main/MainActivity;").methods.any { it.name == name }
+
+internal fun applyClassicUnlessCatalog() {
+    if (hasAction("duxxedSearch")) return
+    navigation(data("classicTabs"), "mosaic_main_screen")
+    pinHomeShops()
+    action("duxxedSearch", data("search"))
+    action("duxxedProducts", data("catalog"))
+}
+
+internal fun finishHome() {
+    shortcuts(catalog=false, classic=hasAction("duxxedProducts"))
 }
